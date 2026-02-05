@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Happy Birthday Bebu ❤️">
+  <meta property="og:description" content="I made something special for you. Tap to open 🎁">
+  <meta property="og:image" content="https://img.icons8.com/clouds/500/000000/gift.png">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepRose: '#ff6b6b'
+          },
+          fontFamily: {
+            header: ['Pacifico', 'cursive'],
+            body: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-body text-gray-700">
+  <audio autoplay="autoplay" height="100" width="100" id="myAudio">
+            <source src="edit.mp3" type="audio/mp3" />
+            <embed height="100" width="100" src="edit.mp3" />
+        </audio>
+  <!-- Hearts -->
+  <div id="hearts-container"></div>
+
+  <!-- Landing -->
+  <section id="section-landing" class="center-screen text-center">
+    <h1 class="font-header text-5xl text-deepRose mb-6">Hey Bebu…</h1>
+    <p class="text-gray-500 mb-8">I have a little surprise for you</p>
+
+    <div id="gift-box-container" onclick="openGift()">
+      🎁
+      <p class="tap-text">(Tap to open)</p>
+    </div>
+  </section>
+
+  <!-- Celebration -->
+  <section id="section-celebration" class="hidden-section">
+    <h2 class="font-header text-5xl text-deepRose mb-4">Happy Birthday Cutie pie!</h2>
+    <p class="text-xl mb-10">
+      You are turning <span id="age-span" class="font-bold text-pink-500"></span> today ✨
+    </p>
+
+    <div class="memories">
+      <img src="IMG_0840.jpg">
+      <img src="IMG_8454.JPG">
+      <img src="IMG_8646_3.jpg">
+      <img src="IMG_0223.JPG">
+    </div>
+
+    <button onclick="scrollToCake()" class="cta-btn">See the Cake ↓</button>
+  </section>
+
+  <!-- Cake -->
+  <section id="section-cake" class="hidden-section text-center">
+    <h2 class="font-header text-3xl mb-6">Make a wish…</h2>
+    <div class="cake" onclick="blowCandle()">🎂</div>
+    <p id="wish-text" class="italic text-gray-400">(Tap to blow candle)</p>
+  </section>
+
+  <!-- Letter -->
+  <section id="section-letter" class="hidden-section">
+    <div class="letter">
+      <h3 class="font-header text-2xl mb-4">To my bebu,</h3>
+      <p id="typewriter"></p>
+    </div>
+  </section>
+
+  <!-- Celebration -->
+  <section id="section-celebration" class="hidden-section">
+    <h2 class="font-header text-5xl text-deepRose mb-4">Happy Birthday!</h2>
+
+    <p class="text-xl mb-6">
+      You are turning <span id="age-span" class="font-bold text-pink-500"></span> today ✨
+    </p>
+
+  <!-- Celebrate Button -->
+  <button onclick="celebrate()" class="celebrate-btn">
+    🎉 Celebrate
+  </button>
+
+    <div class="memories">
+      <img src="IMG_0223.JPG">
+      <img src="IMG_8454.JPG">
+      <img src="IMG_8646_3.jpg">
+      <img src="IMG_0840.jpg">
+    </div>
+    <button onclick="scrollToCake()" class="cta-btn">
+      See the Cake ↓
+    </button>
+  </section>
+
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Background audio (place `edit.mp3` in the project root) -->
+  <audio id="bg-audio" src="edit.mp3" preload="auto" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
